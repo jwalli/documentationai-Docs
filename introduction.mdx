@@ -1,0 +1,120 @@
+---
+title: Introduction to CDS-KH
+description: Get an overview of CDS-KH, a documentation platform for EWU, including its key features and how it simplifies creating and managing documentation.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+CDS-KH provides a comprehensive documentation platform tailored for EWU. You can create, manage, and deploy documentation sites with ease, supporting MDX, custom components, and seamless integrations. It streamlines workflows for technical writers, developers, and teams needing professional docs.
+
+CDS-KH handles everything from version control to search optimization, ensuring your documentation stays current and accessible. Focus on content while it manages the infrastructure.
+
+## Key Features
+
+Discover the core capabilities that make CDS-KH stand out.
+
+<Columns cols={3}>
+  <Card title="MDX-Powered Pages" icon="book-open" href="#quick-start">
+    Build rich pages with components like `<Callout>`, `<Steps>`, and `<Tabs>`. Supports YAML frontmatter, code highlighting, and Mermaid diagrams.
+  </Card>
+  <Card title="Multi-Language Support" icon="globe" href="/quickstart">
+    Localize your docs effortlessly with automatic detection and translation workflows.
+  </Card>
+  <Card title="Customizable Themes" icon="palette" href="/configuration">
+    Apply your brand colors like `#3B82F6` and tailor layouts without coding.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Install Dependencies" icon="download">
+    Use your preferred package manager.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install cds-kh --save
+```
+```bash
+yarn add cds-kh
+```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Initialize Project" icon="settings">
+    Create a new documentation site.
+
+````bash
+npx cds-kh init my-docs
+cd my-docs
+````
+  </Step>
+
+  <Step title="Start Development Server" icon="play">
+    Preview your site locally.
+
+````bash
+npm run dev
+````
+
+    Open `http://localhost:3000` in your browser.
+  </Step>
+</Steps>
+
+## Who Should Use CDS-KH
+
+<ExpandableGroup>
+  <Expandable title="Developers and Teams" default-open="true">
+    Ideal for engineering teams documenting APIs, SDKs, and internal tools. Integrate with `https://api.example.com` endpoints seamlessly.
+  </Expandable>
+
+  <Expandable title="Technical Writers">
+    Writers benefit from structured components like `<ParamField>` for API docs and `<Update>` for changelogs.
+  </Expandable>
+
+  <Expandable title="Product Managers">
+    Non-technical users can manage content via intuitive interfaces without deep coding knowledge.
+  </Expandable>
+</ExpandableGroup>
+
+## Basic Architecture
+
+Understand the high-level flow.
+
+```mermaid
+graph TD
+    A[Content MDX] --> B[MDX Compiler]
+    B --> C[Components Render]
+    C --> D[Static Build]
+    D --> E[Hosted Site]
+    E --> F[Users]
+```
+
+CDS-KH compiles your MDX files into a static site, optimizing for performance and SEO.
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Dive into full setup and first deployment.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs with API keys and tokens.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize themes and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Track updates and new features.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Begin with the [Quickstart Guide](/quickstart) to build your first site.
+</Callout>

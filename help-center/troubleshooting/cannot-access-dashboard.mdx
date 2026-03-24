@@ -1,0 +1,30 @@
+---
+title: Cannot Access CDS-KH Dashboard
+description: Quick fix if you can't access the dashboard.
+---
+
+## Symptoms
+
+- Dashboard page won't load
+- See "Access Denied" or timeout error
+
+## Possible Causes
+
+- Network restrictions
+- Expired credentials
+
+## Try This
+
+<Steps>
+  <Step title="Test connection">
+    ````bash
+    curl -I https://cds-kh.ewu.org/dashboard
+    ````
+  </Step>
+  <Step title="Check credentials">
+    Log out, then log back in with your EWU credentials.
+  </Step>
+  <Step title="Contact support">
+    If still blocked, email support@ewu-cds-kh.org.
+  </Step>
+</Steps>

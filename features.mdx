@@ -1,0 +1,127 @@
+---
+title: Core Features
+description: Explore the main capabilities of CDS-KH, from content creation to collaboration tools, tailored for efficient documentation workflows.
+---
+
+## Overview
+
+CDS-KH provides powerful tools for creating, managing, and sharing documentation. You can edit content using familiar Markdown syntax or a rich text editor, track changes with built-in version control, collaborate in real-time, search efficiently, and export in multiple formats.
+
+<Columns cols={3}>
+  <Card title="Editing Tools" icon="edit-3" href="#markdown-editing">
+    Markdown and rich text support for flexible content creation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert to previous versions easily.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Real-time editing and commenting with your team.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search-navigation">
+    Find content quickly across your documentation.
+  </Card>
+  <Card title="Export Options" icon="download" href="#export-options">
+    Publish to various formats for distribution.
+  </Card>
+</Columns>
+
+## Markdown and Rich Text Editing
+
+Create documentation using standard Markdown or switch to a WYSIWYG rich text editor. CDS-KH supports syntax highlighting for code blocks, tables, and embeds.
+
+<Callout kind="tip">
+  Use Markdown for precise control or rich text for faster drafting.
+</Callout>
+
+<Tabs>
+  <Tab title="Markdown" icon="code">
+    Write structured content with familiar syntax.
+
+    ````markdown
+    # Heading
+
+    - List item
+    - Another item
+
+    ```javascript
+    console.log("Hello, CDS-KH!");
+    ```
+    ````
+  </Tab>
+  <Tab title="Rich Text" icon="edit">
+    Visual editing with drag-and-drop for images and components.
+
+    Drag images directly into the editor or use the embed tool for videos.
+  </Tab>
+</Tabs>
+
+## Version Control and History
+
+CDS-KH automatically saves versions of your documents. View, compare, and restore previous states without external tools.
+
+<Steps>
+  <Step title="View History" icon="clock">
+    Click the history icon in the document toolbar.
+  </Step>
+  <Step title="Compare Versions" icon="git-compare">
+    Select two versions to see diffs side-by-side.
+  </Step>
+  <Step title="Restore Version" icon="refresh-cw">
+    Choose a version and click "Restore" to revert changes.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="CLI,API">
+  ````bash
+  cds-kh doc history --id=doc-123
+  ````
+  ````javascript
+  const history = await fetch('https://api.example.com/docs/doc-123/history');
+  console.log(history);
+  ````
+</CodeGroup>
+
+## Collaboration and Comments
+
+Invite team members to edit documents simultaneously. Add inline comments for feedback without altering the main content.
+
+<Expandable title="Advanced Collaboration Features" default-open="false">
+  - @mentions notify users instantly
+  - Resolve comments once addressed
+  - Permission levels: view, edit, admin
+</Expandable>
+
+## Search and Navigation Tools
+
+Quickly locate content with full-text search across all documents. Use table of contents for easy navigation within pages.
+
+| Feature | Description |
+|---------|-------------|
+| Global Search | Searches titles, body, and code blocks |
+| Filters | By tag, author, or date |
+| Breadcrumbs | Shows document hierarchy |
+
+## Export Options
+
+Publish your documentation in formats like PDF, HTML, or Markdown archives. Customize exports with themes and watermarks.
+
+<CodeGroup tabs="PDF,HTML">
+  ````bash
+  cds-kh export doc-123 --format=pdf --theme=dark
+  ````
+  ````bash
+  cds-kh export doc-123 --format=html --output=docs-site
+  ````
+</CodeGroup>
+
+<Callout kind="success">
+  Exports include all versions and comments if enabled.
+</Callout>
+
+```mermaid
+graph TD
+    A[Create Doc] --> B[Edit & Collaborate]
+    B --> C[Version Control]
+    C --> D[Search & Navigate]
+    D --> E[Export & Share]
+```

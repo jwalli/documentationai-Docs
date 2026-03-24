@@ -1,0 +1,144 @@
+---
+title: Quickstart Guide
+description: Set up your CDS-KH account and create your first documentation project in minutes to start building content immediately.
+---
+
+<Callout kind="info" title="Prerequisites">
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Optional: GitHub account for version control integration
+</Callout>
+
+## Create Your CDS-KH Account
+
+Sign up for CDS-KH to access the documentation platform for EWU projects. The process takes under 2 minutes.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a password, and select **EWU** as your organization type.
+  </Step>
+
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link and click it to activate your account.
+  </Step>
+</Steps>
+
+## Set Up Your First Project
+
+Once logged in, create a new documentation project to organize your EWU content.
+
+<Steps>
+  <Step title="Create Project" icon="plus">
+    Click **New Project** in the dashboard. Name it `EWU-Docs` and select **Documentation** template.
+  </Step>
+
+  <Step title="Configure Settings" icon="settings">
+    Enable Markdown support and set your brand color to `#3B82F6`. Save changes.
+  </Step>
+
+  <Step title="Connect Repository" icon="github">
+    Link your GitHub repo for automatic syncing (optional but recommended).
+  </Step>
+</Steps>
+
+## Write Your Initial Document
+
+Start authoring your first page using MDX. CDS-KH supports rich components for interactive docs.
+
+<Tabs>
+  <Tab title="Markdown Basics" icon="edit">
+    Create `introduction.mdx`:
+
+````mdx
+```markdown
+# Welcome
+
+This is your first EWU document.
+```
+````
+  </Tab>
+
+  <Tab title="With Components" icon="components">
+    Add interactive elements:
+
+````mdx
+```mdx
+<Callout kind="tip">
+
+Start building now!
+
+</Callout>
+```
+````
+  </Tab>
+</Tabs>
+
+## Preview and Publish
+
+Test your content live before going public.
+
+<Steps>
+  <Step title="Preview Changes" icon="eye">
+    Click **Preview** to see real-time rendering. Adjust as needed.
+  </Step>
+
+  <Step title="Publish" icon="upload">
+    Hit **Publish** to deploy. Your site updates instantly at `https://docs.example.com/ewu-docs`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Use the built-in editor for syntax highlighting and auto-save. For teams, enable collaboration mode.
+</Callout>
+
+## Common First-Time Tips
+
+<Expandable title="Troubleshooting Login Issues" default-open="true">
+- Clear browser cache if verification fails.
+- Use incognito mode to test.
+- Contact support at `support@example.com` for account locks.
+</Expandable>
+
+<Expandable title="Performance Optimization">
+Set lazy loading for images and limit initial pages to `<10` for faster builds.
+</Expandable>
+
+## Next Steps
+
+Explore more features to enhance your EWU documentation.
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your projects with API keys and OAuth.
+  </Card>
+
+  <Card title="Advanced Guides" icon="book-open" href="/guides">
+    Dive into custom themes and integrations.
+  </Card>
+
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with latest releases.
+  </Card>
+</Columns>
+
+<CodeGroup tabs="CLI,API">
+````bash
+# Install CDS-KH CLI
+npm install -g cds-kh-cli
+cds-kh init ewu-docs
+````
+
+````javascript
+// API project creation
+const response = await fetch('https://api.example.com/projects', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({ name: 'EWU-Docs' })
+});
+````
+</CodeGroup>

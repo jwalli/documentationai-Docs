@@ -1,0 +1,21 @@
+---
+title: How do I authenticate with CDS-KH?
+description: Learn how to authenticate for CDS-KH API.
+---
+
+## Overview
+
+CDS-KH uses access tokens to secure the API.
+
+## Steps
+
+1. Log in at `https://cds-kh.ewu.org/dashboard`
+2. Go to **API Access**
+3. Click "Generate Token"
+4. Copy your token—keep it secret
+
+## Example Usage
+
+```bash
+curl -H "Authorization: Bearer YOUR_TOKEN" https://cds-kh.ewu.org/api/v1/projects
+```

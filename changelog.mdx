@@ -1,0 +1,147 @@
+---
+title: Changelog
+description: Track the latest updates and improvements in CDS-KH, including new features, bug fixes, and version history.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases of CDS-KH. Review the changelogs below to understand new capabilities, fixes, and any required actions for upgrading.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community for real-time update notifications.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration support for shared documents
+- Introduced webhook endpoints for custom event notifications
+- New dashboard analytics with export to CSV and PDF
+
+## Improvements
+
+- Enhanced search performance by 40% with indexed queries
+- Updated UI components to use the latest design system
+
+## Bug Fixes
+
+- Fixed intermittent sync failures during high load
+- Resolved authentication token refresh issues
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Support for multi-factor authentication (MFA)
+- API rate limiting with customizable thresholds
+
+## Bug Fixes
+
+- Corrected file upload size limits not being enforced
+- Fixed cross-browser compatibility issues in the editor
+
+## Improvements
+
+- Optimized database queries for faster report generation
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core document management API at `https://api.example.com/v1`
+- User authentication with JWT tokens
+- Basic web dashboard at `https://dashboard.example.com`
+
+## Breaking Changes
+
+- Initial version establishes baseline API structure
+
+</Update>
+
+## Upgrading CDS-KH
+
+Follow these steps to upgrade to the latest version. Always back up your data before proceeding.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export your configurations and documents.
+
+````bash
+cds-kh export --all --output=backup-$(date +%Y%m%d).json
+````
+
+  </Step>
+  <Step title="Update Package" icon="package">
+
+    <Tabs>
+      <Tab title="npm" icon="npm">
+````bash
+npm install cds-kh@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="yarn">
+````bash
+yarn add cds-kh@latest
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+
+    Apply any database schema changes.
+
+````bash
+cds-kh migrate --env=production
+````
+
+  </Step>
+  <Step title="Verify Installation" icon="check-circle">
+
+    Test the core functionality.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+import { CDSKH } from 'cds-kh';
+const client = new CDSKH({ apiKey: 'YOUR_API_KEY' });
+const status = await client.healthCheck();
+console.log(status);
+```
+```python
+from cdskh import CDSKH
+client = CDSKH(api_key="YOUR_API_KEY")
+status = client.health_check()
+print(status)
+```
+</CodeGroup>
+
+  </Step>
+</Steps>
+
+<Callout kind="alert" title="Breaking Changes in v1.2.0">
+  The authentication endpoint changed from `/auth/login` to `/v1/auth/login`. Update your integration code accordingly.
+</Callout>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Explore endpoints and parameters.
+  </Card>
+  <Card title="Troubleshooting" icon="help-circle" href="/quickstart">
+    Common issues and solutions.
+  </Card>
+  <Card title="Community" icon="users" href="https://discord.gg/example" target="_blank">
+    Join discussions and get support.
+  </Card>
+</Columns>
+
+<Expandable title="Full Version History" default-open="false">
+  For older releases, check the [GitHub releases page](https://github.com/example/cds-kh/releases).
+</Expandable>
